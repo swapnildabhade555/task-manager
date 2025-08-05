@@ -1,0 +1,13 @@
+<p> Login form</p>
+
+<form #f="ngForm" (ngSubmit)="onSubmit(f)">
+
+    <input type="email" placeholder="Enter email" name="email" [(ngModel)]="user.email" required email>
+    <div style="color: red;" *ngIf="f.submitted && (!user.email || !f.controls['email']?.valid)">Valid Email is required</div>
+    <br>
+    <input type="password" placeholder="Enter password" name="password" [(ngModel)]="user.password" >
+    <div style="color: red;" *ngIf="f.submitted &&(!user.password || user.password.length <6)">A Valid Password Required</div>
+
+    <button type="submit">Submit</button>
+
+</form>

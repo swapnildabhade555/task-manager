@@ -1,0 +1,27 @@
+<h3>User Registration</h3>
+
+<form #f="ngForm" (ngSubmit)="onSubmit(f)">
+  <label>Name:</label>
+  <input type="text" name="name" [(ngModel)]="user.name" required />
+  <div *ngIf="f.submitted && !user.name" style="color: red;">Name is required</div>
+
+  <br />
+
+  <label>Email:</label>
+  <input type="email" name="email" [(ngModel)]="user.email" required email />
+  <div *ngIf="f.submitted && (!user.email || !f.controls['email']?.valid)" style="color: red;">
+    Valid email is required
+  </div>
+
+  <br />
+
+  <label>Password:</label>
+  <input type="password" name="password" [(ngModel)]="user.password" required minlength="6" />
+  <div *ngIf="f.submitted && (!user.password || user.password.length < 6)" style="color: red;">
+    Password must be at least 6 characters
+  </div>
+
+  <br />
+
+  <button type="submit">Register</button>
+</form>
